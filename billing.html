@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="billing-form-wrapper">
+            <h1>Billing Information</h1>
+            <p class="form-subtitle">Please enter your details below to complete your purchase</p>
+            
+            <form class="billing-form" id="billingForm">
+                
+                <!-- Customer Information Section -->
+                <fieldset class="form-section">
+                    <legend>Customer Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            placeholder="John Doe"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="john@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="(123) 456-7890"
+                            required
+                        >
+                    </div>
+                </fieldset>
+
+                <!-- Billing Address Section -->
+                <fieldset class="form-section">
+                    <legend>Billing Address</legend>
+                    
+                    <div class="form-group">
+                        <label for="address">Street Address *</label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            placeholder="123 Main Street"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input 
+                                type="text" 
+                                id="city" 
+                                name="city" 
+                                placeholder="New York"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State/Province *</label>
+                            <input 
+                                type="text" 
+                                id="state" 
+                                name="state" 
+                                placeholder="NY"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zipCode">ZIP/Postal Code *</label>
+                            <input 
+                                type="text" 
+                                id="zipCode" 
+                                name="zipCode" 
+                                placeholder="10001"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input 
+                                type="text" 
+                                id="country" 
+                                name="country" 
+                                placeholder="United States"
+                                required
+                            >
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Payment Information Section -->
+                <fieldset class="form-section">
+                    <legend>Payment Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name *</label>
+                        <input 
+                            type="text" 
+                            id="cardName" 
+                            name="cardName" 
+                            placeholder="John Doe"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number *</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="cardNumber" 
+                                name="cardNumber" 
+                                placeholder="1234 5678 9012 3456"
+                                maxlength="19"
+                                required
+                            >
+                            <span class="card-icon">💳</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date (MM/YY) *</label>
+                            <input 
+                                type="text" 
+                                id="expiry" 
+                                name="expiry" 
+                                placeholder="12/25"
+                                maxlength="5"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cvv">CVV *</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="cvv" 
+                                    name="cvv" 
+                                    placeholder="123"
+                                    maxlength="4"
+                                    required
+                                >
+                                <span class="cvv-icon">🔒</span>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Checkbox for Terms -->
+                <div class="form-group checkbox">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms" 
+                        required
+                    >
+                    <label for="terms">I agree to the terms and conditions *</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">Complete Purchase</button>
+                <button type="reset" class="btn-reset">Clear Form</button>
+            </form>
+
+            <p class="form-footer">Your payment information is secure and encrypted.</p>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Basic form formatting for card number
+        const cardNumberInput = document.getElementById('cardNumber');
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+            e.target.value = formattedValue;
+        });
+
+        // Optional: Format expiry date
+        const expiryInput = document.getElementById('expiry');
+        expiryInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Optional: Format phone number
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = '(' + value;
+                } else if (value.length <= 6) {
+                    value = '(' + value.slice(0, 3) + ') ' + value.slice(3);
+                } else {
+                    value = '(' + value.slice(0, 3) + ') ' + value.slice(3, 6) + '-' + value.slice(6, 10);
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Form submission handler
+        document.getElementById('billingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! (This is a demo - no data is actually sent)');
+        });
+    </script>
+</body>
+</html>
